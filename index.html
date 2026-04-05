@@ -1,0 +1,3484 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="VitaUz - O'zbekistonning #1 sog'lom turmush platformasi. Harakat, ovqatlanish, uyqu va meditatsiya trackerlari.">
+    <title>VitaUz — Sog'lom Hayot, Baxtli Hayot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS DESIGN SYSTEM — VitaUz
+           ============================================ */
+        :root {
+            /* Colors */
+            --bg-primary: #030D08;
+            --bg-secondary: #071410;
+            --bg-card: #0A1F18;
+            --bg-card-hover: #0E2A20;
+            --accent-primary: #00C853;
+            --accent-secondary: #00BFA5;
+            --accent-tertiary: #1DE9B6;
+            --accent-gradient: linear-gradient(135deg, #00C853, #00BFA5, #1DE9B6);
+            --energy-gradient: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            --text-primary: #E8F5E9;
+            --text-secondary: #A5D6A7;
+            --text-muted: #6B9B7A;
+            --border-subtle: rgba(0, 200, 83, 0.12);
+            --border-medium: rgba(0, 200, 83, 0.25);
+            --glass-bg: rgba(7, 20, 16, 0.75);
+            --glass-border: rgba(0, 200, 83, 0.18);
+            --shadow-green: 0 0 40px rgba(0, 200, 83, 0.15);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 60px rgba(0, 200, 83, 0.2);
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --fs-xs: clamp(0.7rem, 1.5vw, 0.75rem);
+            --fs-sm: clamp(0.8rem, 2vw, 0.875rem);
+            --fs-base: clamp(0.9rem, 2.2vw, 1rem);
+            --fs-md: clamp(1rem, 2.5vw, 1.125rem);
+            --fs-lg: clamp(1.1rem, 3vw, 1.25rem);
+            --fs-xl: clamp(1.3rem, 3.5vw, 1.5rem);
+            --fs-2xl: clamp(1.5rem, 4vw, 2rem);
+            --fs-3xl: clamp(1.8rem, 5vw, 2.5rem);
+            --fs-4xl: clamp(2rem, 6vw, 3rem);
+            --fs-hero: clamp(2.5rem, 8vw, 4.25rem);
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 400ms ease;
+            --transition-slower: 600ms ease;
+            /* Layout */
+            --container-max: 1280px;
+            --navbar-height: 72px;
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg-primary: #F0FFF4;
+            --bg-secondary: #E8F5E9;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F1F8E9;
+            --text-primary: #1B5E20;
+            --text-secondary: #2E7D32;
+            --text-muted: #66BB6A;
+            --border-subtle: rgba(0, 150, 60, 0.15);
+            --border-medium: rgba(0, 150, 60, 0.3);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 150, 60, 0.2);
+            --shadow-card: 0 8px 32px rgba(0, 50, 20, 0.1);
+        }
+
+        /* Reset */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--navbar-height);
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: var(--radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-tertiary);
+        }
+
+        /* Selection */
+        ::selection {
+            background: rgba(0, 200, 83, 0.3);
+            color: #fff;
+        }
+
+        /* Utility */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-xl);
+        }
+
+        .section {
+            padding: var(--space-4xl) 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: var(--bg-secondary);
+        }
+
+        .section-title {
+            font-size: var(--fs-3xl);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: var(--space-sm);
+        }
+
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: var(--fs-md);
+            max-width: 600px;
+            margin: 0 auto var(--space-3xl);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.85rem 2rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: var(--fs-base);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn:hover::after {
+            transform: translateX(100%);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #030D08;
+            box-shadow: 0 4px 20px rgba(0, 200, 83, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 200, 83, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-primary);
+            border: 2px solid var(--border-medium);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 200, 83, 0.1);
+            border-color: var(--accent-primary);
+        }
+
+        /* Ripple */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple-anim 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+           CANVAS BACKGROUND
+           ============================================ */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* ============================================
+           1. NAVBAR
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--navbar-height);
+            z-index: 1000;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-card);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--fs-xl);
+            font-weight: 800;
+            z-index: 1001;
+        }
+
+        .nav-logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .nav-links a {
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width var(--transition-base);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .theme-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-base);
+            color: var(--text-secondary);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(0, 200, 83, 0.1);
+            color: var(--accent-primary);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            width: 28px;
+            height: 20px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all var(--transition-base);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xl);
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            font-size: var(--fs-xl);
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ============================================
+           2. HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--navbar-height);
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: rgba(0, 200, 83, 0.1);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            padding: var(--space-sm) var(--space-lg);
+            font-size: var(--fs-sm);
+            color: var(--accent-primary);
+            margin-bottom: var(--space-lg);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: var(--fs-hero);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: var(--space-lg);
+        }
+
+        .typewriter-container {
+            height: 2.5rem;
+            margin-bottom: var(--space-xl);
+        }
+
+        .typewriter {
+            font-size: var(--fs-lg);
+            color: var(--accent-tertiary);
+            font-weight: 500;
+            border-right: 2px solid var(--accent-primary);
+            animation: blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: var(--space-xl);
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: var(--fs-2xl);
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat-label {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+        }
+
+        /* Hero Dashboard Mockup */
+        .hero-dashboard {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .dashboard-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-card);
+        }
+
+        .dashboard-main {
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .dashboard-header h3 {
+            font-size: var(--fs-lg);
+            font-weight: 700;
+        }
+
+        .dashboard-date {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+        }
+
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .metric-card {
+            background: rgba(0, 200, 83, 0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            text-align: center;
+        }
+
+        .metric-icon {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .metric-value {
+            font-size: var(--fs-xl);
+            font-weight: 700;
+        }
+
+        .metric-label {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+        }
+
+        .dashboard-float-card {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            animation: float 4s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .float-card-1 {
+            top: -20px;
+            right: -30px;
+            animation-delay: 0.5s;
+        }
+
+        .float-card-2 {
+            bottom: 40px;
+            left: -40px;
+            animation-delay: 1s;
+        }
+
+        .float-card-icon {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .float-card-value {
+            font-size: var(--fs-md);
+            font-weight: 700;
+        }
+
+        .float-card-label {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: var(--space-xl);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+            animation: bounce 2s infinite;
+            color: var(--text-muted);
+            font-size: var(--fs-xs);
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Blob backgrounds */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-primary);
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-secondary);
+            bottom: -50px;
+            left: -100px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+            }
+
+            .hero-dashboard {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+        }
+
+        /* ============================================
+           3. STATS SECTION
+           ============================================ */
+        .stats-section {
+            padding: var(--space-3xl) 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: var(--space-xl);
+        }
+
+        .stat-number {
+            font-size: var(--fs-3xl);
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: var(--fs-sm);
+            margin-top: var(--space-xs);
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ============================================
+           4. FEATURES SECTION
+           ============================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transition: transform var(--transition-base);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-medium);
+            box-shadow: var(--shadow-green);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            background: rgba(0, 200, 83, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: var(--space-lg);
+        }
+
+        .feature-card h3 {
+            font-size: var(--fs-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: var(--fs-sm);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           5. CALCULATORS SECTION
+           ============================================ */
+        .calculators-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+        }
+
+        .calc-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            transition: all var(--transition-base);
+        }
+
+        .calc-card:hover {
+            border-color: var(--border-medium);
+            box-shadow: var(--shadow-green);
+        }
+
+        .calc-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .calc-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .calc-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: rgba(0, 200, 83, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .calc-header h3 {
+            font-size: var(--fs-lg);
+            font-weight: 700;
+        }
+
+        .calc-header p {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .form-group label {
+            display: block;
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 200, 83, 0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: var(--fs-base);
+            transition: all var(--transition-fast);
+            min-height: 48px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        select.form-input {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236B9B7A' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .calc-btn {
+            width: 100%;
+            margin-top: var(--space-md);
+        }
+
+        .calc-result {
+            margin-top: var(--space-lg);
+            padding: var(--space-lg);
+            background: rgba(0, 200, 83, 0.08);
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .calc-result.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-value {
+            font-size: var(--fs-3xl);
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-category {
+            font-size: var(--fs-md);
+            font-weight: 600;
+            margin: var(--space-sm) 0;
+        }
+
+        .result-advice {
+            font-size: var(--fs-sm);
+            color: var(--text-muted);
+        }
+
+        /* Progress bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 200, 83, 0.1);
+            border-radius: var(--radius-full);
+            margin: var(--space-md) 0;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 1s ease, background 0.5s;
+            width: 0;
+        }
+
+        /* Water fill visual */
+        .water-visual {
+            width: 80px;
+            height: 120px;
+            margin: var(--space-md) auto;
+            border: 2px solid var(--border-medium);
+            border-radius: 0 0 20px 20px;
+            border-top: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .water-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, #00BFA5, #1DE9B6);
+            transition: height 1s ease;
+            border-radius: 0 0 18px 18px;
+        }
+
+        @media (max-width: 768px) {
+            .calculators-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           6. PROGRAM TIMELINE
+           ============================================ */
+        .timeline {
+            display: flex;
+            gap: var(--space-xl);
+            position: relative;
+            padding: var(--space-xl) 0;
+            align-items: flex-start;
+        }
+
+        .timeline-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto var(--space-md);
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: all var(--transition-base);
+        }
+
+        .timeline-step.active .step-icon {
+            border-color: var(--accent-primary);
+            background: rgba(0, 200, 83, 0.15);
+            box-shadow: var(--shadow-green);
+        }
+
+        .step-number {
+            display: inline-block;
+            font-size: var(--fs-xs);
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .timeline-step h3 {
+            font-size: var(--fs-md);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .timeline-step p {
+            font-size: var(--fs-sm);
+            color: var(--text-muted);
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                flex-direction: column;
+            }
+        }
+
+        /* ============================================
+           7. PRICING SECTION
+           ============================================ */
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .pricing-toggle span {
+            font-size: var(--fs-sm);
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .pricing-toggle span.active {
+            color: var(--text-primary);
+        }
+
+        .toggle-switch {
+            width: 52px;
+            height: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            transition: transform var(--transition-base);
+        }
+
+        .toggle-switch.active {
+            background: rgba(0, 200, 83, 0.2);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+
+        .pricing-save {
+            font-size: var(--fs-xs);
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            text-align: center;
+            transition: all var(--transition-base);
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-green);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-green);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gradient);
+            color: #030D08;
+            font-size: var(--fs-xs);
+            font-weight: 700;
+            padding: var(--space-xs) var(--space-lg);
+            border-radius: var(--radius-full);
+        }
+
+        .pricing-plan {
+            font-size: var(--fs-xl);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .pricing-price {
+            font-size: var(--fs-3xl);
+            font-weight: 900;
+            margin-bottom: var(--space-xl);
+        }
+
+        .pricing-price span {
+            font-size: var(--fs-sm);
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin-bottom: var(--space-xl);
+        }
+
+        .pricing-features li {
+            padding: var(--space-sm) 0;
+            font-size: var(--fs-sm);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .pricing-features li.disabled {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .pricing-features li.disabled::before {
+            content: '✕';
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* ============================================
+           8. EXPERTS SECTION
+           ============================================ */
+        .experts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .expert-card {
+            perspective: 1000px;
+            height: 380px;
+        }
+
+        .expert-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .expert-card:hover .expert-inner {
+            transform: rotateY(180deg);
+        }
+
+        .expert-front,
+        .expert-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .expert-front {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl);
+        }
+
+        .expert-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #030D08;
+            margin-bottom: var(--space-md);
+        }
+
+        .expert-front h3 {
+            font-size: var(--fs-md);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .expert-specialty {
+            font-size: var(--fs-sm);
+            color: var(--accent-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .expert-experience {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .expert-rating {
+            color: #FFD700;
+            font-size: var(--fs-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .expert-back {
+            background: var(--bg-card);
+            border: 1px solid var(--border-medium);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl);
+            text-align: center;
+        }
+
+        .expert-back h4 {
+            font-size: var(--fs-md);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .expert-back p {
+            font-size: var(--fs-sm);
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .experts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .experts-grid {
+                grid-template-columns: 1fr;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ============================================
+           9. SUCCESS STORIES / CAROUSEL
+           ============================================ */
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+            padding: var(--space-sm);
+        }
+
+        .story-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            text-align: center;
+        }
+
+        .story-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #030D08;
+            margin: 0 auto var(--space-md);
+        }
+
+        .story-name {
+            font-size: var(--fs-md);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .story-result {
+            font-size: var(--fs-base);
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        .story-progress-label {
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+            margin-bottom: var(--space-xs);
+        }
+
+        .story-progress {
+            height: 6px;
+            background: rgba(0, 200, 83, 0.1);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .story-progress-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-full);
+            transition: width 1s ease;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-xl);
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-subtle);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-primary);
+            transform: scale(1.3);
+        }
+
+        .carousel-arrows {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 var(--space-sm);
+            pointer-events: none;
+        }
+
+        .carousel-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            pointer-events: auto;
+            transition: all var(--transition-base);
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(0, 200, 83, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .carousel-slide {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           10. BLOG SECTION
+           ============================================ */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .blog-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-green);
+        }
+
+        .blog-thumbnail {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-thumbnail-bg {
+            width: 100%;
+            height: 100%;
+            transition: transform var(--transition-slow);
+        }
+
+        .blog-card:hover .blog-thumbnail-bg {
+            transform: scale(1.1);
+        }
+
+        .blog-category {
+            position: absolute;
+            top: var(--space-md);
+            left: var(--space-md);
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .blog-content {
+            padding: var(--space-xl);
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-sm);
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+        }
+
+        .blog-card h3 {
+            font-size: var(--fs-md);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            line-height: 1.4;
+        }
+
+        .blog-card p {
+            font-size: var(--fs-sm);
+            color: var(--text-muted);
+            margin-bottom: var(--space-md);
+            line-height: 1.6;
+        }
+
+        .blog-link {
+            font-size: var(--fs-sm);
+            font-weight: 600;
+            color: var(--accent-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: gap var(--transition-base);
+        }
+
+        .blog-link:hover {
+            gap: var(--space-md);
+        }
+
+        @media (max-width: 1024px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           11. CTA BANNER / COMMUNITY
+           ============================================ */
+        .cta-banner {
+            background: var(--accent-gradient);
+            padding: var(--space-4xl) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner h2 {
+            font-size: var(--fs-3xl);
+            font-weight: 900;
+            color: #030D08;
+            margin-bottom: var(--space-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-banner p {
+            font-size: var(--fs-md);
+            color: rgba(3, 13, 8, 0.7);
+            margin-bottom: var(--space-xl);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: var(--space-md);
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-form .form-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            color: #030D08;
+        }
+
+        .cta-form .form-input::placeholder {
+            color: rgba(3, 13, 8, 0.5);
+        }
+
+        .cta-form .btn-primary {
+            background: #030D08;
+            color: var(--accent-primary);
+            box-shadow: none;
+            white-space: nowrap;
+        }
+
+        .cta-form .btn-primary:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-success {
+            display: none;
+            font-size: var(--fs-md);
+            font-weight: 600;
+            color: #030D08;
+            margin-top: var(--space-md);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .cta-success.show {
+            display: block;
+        }
+
+        /* Emoji particles */
+        .emoji-particle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: emoji-float 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes emoji-float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(0.5);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .cta-form {
+                flex-direction: column;
+            }
+        }
+
+        /* ============================================
+           FAQ SECTION
+           ============================================ */
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .faq-item:hover {
+            border-color: var(--border-medium);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: var(--space-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: var(--fs-base);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+            background: var(--bg-card);
+            min-height: 48px;
+        }
+
+        .faq-question:hover {
+            color: var(--accent-primary);
+        }
+
+        .faq-icon {
+            transition: transform var(--transition-base);
+            font-size: 1.2rem;
+            color: var(--accent-primary);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-slow), padding var(--transition-slow);
+            background: var(--bg-card);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 var(--space-lg) var(--space-lg);
+            font-size: var(--fs-sm);
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           12. FOOTER
+           ============================================ */
+        .footer {
+            background: var(--bg-secondary);
+            padding: var(--space-4xl) 0 var(--space-xl);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .footer-brand p {
+            font-size: var(--fs-sm);
+            color: var(--text-muted);
+            margin-top: var(--space-md);
+            line-height: 1.7;
+        }
+
+        .footer h4 {
+            font-size: var(--fs-base);
+            font-weight: 700;
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            font-size: var(--fs-sm);
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        .newsletter-form .form-input {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            font-size: var(--fs-sm);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all var(--transition-base);
+        }
+
+        .social-link:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: rgba(0, 200, 83, 0.1);
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border-subtle);
+            font-size: var(--fs-xs);
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: var(--space-md);
+                text-align: center;
+            }
+        }
+
+        /* ============================================
+           BACK TO TOP
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: var(--space-xl);
+            right: var(--space-xl);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: #030D08;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--transition-base);
+            box-shadow: 0 4px 20px rgba(0, 200, 83, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 200, 83, 0.6);
+        }
+
+        .back-to-top.pulse {
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 20px rgba(0, 200, 83, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 4px 40px rgba(0, 200, 83, 0.7);
+            }
+        }
+
+        /* Mobile bottom CTA */
+        .mobile-cta {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            border-top: 1px solid var(--glass-border);
+            padding: var(--space-md) var(--space-xl);
+            z-index: 998;
+        }
+
+        .mobile-cta .btn {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-cta {
+                display: block;
+            }
+
+            .back-to-top {
+                bottom: 80px;
+            }
+        }
+
+        /* ============================================
+           INTERSECTION OBSERVER ANIMATIONS
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .reveal-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .reveal-delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        /* Heartbeat pulse */
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.15);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.15);
+            }
+
+            56% {
+                transform: scale(1);
+            }
+        }
+
+        /* Progress ring */
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Canvas Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ==========================================
+         1. NAVBAR
+         ========================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2C16 2 6 10 6 18C6 23.5 10.5 28 16 28C21.5 28 26 23.5 26 18C26 10 16 2 16 2Z"
+                        fill="url(#leaf-grad)" />
+                    <path d="M16 10V24M12 14C12 14 14 16 16 16M20 14C20 14 18 16 16 16" stroke="rgba(3,13,8,0.3)"
+                        stroke-width="1.5" stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="leaf-grad" x1="6" y1="2" x2="26" y2="28">
+                            <stop stop-color="#00C853" />
+                            <stop offset="1" stop-color="#00BFA5" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="gradient-text">VitaUz</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Xususiyatlar</a></li>
+                <li><a href="#calculators">Kalkulyator</a></li>
+                <li><a href="#program">Dastur</a></li>
+                <li><a href="#community">Hamjamiyat</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#pricing">Narxlar</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+                <a href="#pricing" class="btn btn-primary"
+                    style="padding: 0.6rem 1.5rem; font-size: var(--fs-sm);">Bepul Boshlash</a>
+                <div class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features" class="mobile-link">Xususiyatlar</a>
+        <a href="#calculators" class="mobile-link">Kalkulyator</a>
+        <a href="#program" class="mobile-link">Dastur</a>
+        <a href="#community" class="mobile-link">Hamjamiyat</a>
+        <a href="#blog" class="mobile-link">Blog</a>
+        <a href="#pricing" class="mobile-link">Narxlar</a>
+        <a href="#pricing" class="btn btn-primary">Bepul Boshlash</a>
+    </div>
+
+    <!-- ==========================================
+         2. HERO SECTION
+         ========================================== -->
+    <section class="hero" id="hero">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🌿 O'zbekistonning #1 sog'liq platformasi</div>
+                <h1><span class="gradient-text">Sog'lom Hayot — </span><br><span class="gradient-text">Baxtli
+                        Hayot</span></h1>
+                <div class="typewriter-container">
+                    <span class="typewriter" id="typewriter"></span>
+                </div>
+                <div class="hero-ctas">
+                    <a href="#pricing" class="btn btn-primary">Bepul Boshlash</a>
+                    <a href="#program" class="btn btn-secondary">Qanday Ishlaydi</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-count="50000">0</div>
+                        <div class="hero-stat-label">Foydalanuvchilar</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-count="150">0</div>
+                        <div class="hero-stat-label">Mutaxassislar</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-count="98">0</div>
+                        <div class="hero-stat-label">% Muvaffaqiyat</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-dashboard">
+                <div class="dashboard-card dashboard-main">
+                    <div class="dashboard-header">
+                        <h3>📊 Sog'liq Dashboard</h3>
+                        <span class="dashboard-date">Bugun, 5 Apr</span>
+                    </div>
+                    <div class="dashboard-metrics">
+                        <div class="metric-card">
+                            <div class="metric-icon heartbeat">🏃</div>
+                            <div class="metric-value">8,432</div>
+                            <div class="metric-label">Qadamlar</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">🔥</div>
+                            <div class="metric-value">1,850</div>
+                            <div class="metric-label">Kaloriya</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">💧</div>
+                            <div class="metric-value">6/8</div>
+                            <div class="metric-label">Stakan suv</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">😴</div>
+                            <div class="metric-value">7.5s</div>
+                            <div class="metric-label">Uyqu</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-float-card float-card-1">
+                    <div class="float-card-icon">🫀</div>
+                    <div class="float-card-value">72 bpm</div>
+                    <div class="float-card-label">Yurak urishi</div>
+                </div>
+                <div class="dashboard-float-card float-card-2">
+                    <div class="float-card-icon">🧘</div>
+                    <div class="float-card-value">15 min</div>
+                    <div class="float-card-label">Meditatsiya</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Pastga suring</span>
+            <span>↓</span>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. STATS SECTION
+         ========================================== -->
+    <section class="stats-section section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="50000" data-suffix="+">0</span>
+                    <span class="stat-label">Foydalanuvchi</span>
+                </div>
+                <div class="stat-item reveal reveal-delay-1">
+                    <span class="stat-number" data-target="2000000" data-suffix="+">0</span>
+                    <span class="stat-label">Qadam (bugun)</span>
+                </div>
+                <div class="stat-item reveal reveal-delay-2">
+                    <span class="stat-number" data-target="98" data-suffix="%">0</span>
+                    <span class="stat-label">Muvaffaqiyat</span>
+                </div>
+                <div class="stat-item reveal reveal-delay-3">
+                    <span class="stat-number" data-target="150" data-suffix="+">0</span>
+                    <span class="stat-label">Mutaxassis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. FEATURES SECTION
+         ========================================== -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Xususiyatlar</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Sog'lom hayot uchun barcha kerakli vositalar bir joyda</p>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🏃</div>
+                    <h3>Harakat Tracker</h3>
+                    <p>Kunlik qadam, yoqilgan kaloriya va bosib o'tilgan masofani real vaqtda kuzating. Maqsadlar
+                        qo'ying va natijalarni ko'ring.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon">🥗</div>
+                    <h3>Ovqat Rejasi</h3>
+                    <p>Shaxsiy menyular, foydali retseptlar va oziqlanish rejalari. Dietologlar tomonidan tasdiqlangan
+                        tavsiyalar.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon">💧</div>
+                    <h3>Suv Hisobi</h3>
+                    <p>Kunlik suv me'yoringizni nazorat qiling. Esdalik bildirishnomalar va statistika bilan yetarli suv
+                        iching.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-3">
+                    <div class="feature-icon">😴</div>
+                    <h3>Uyqu Tahlili</h3>
+                    <p>Uyqu sifatini tahlil qiling va yaxshilash uchun shaxsiy tavsiyalar oling. Chuqur uyqu vaqtini
+                        optimallashtiring.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-4">
+                    <div class="feature-icon">🧘</div>
+                    <h3>Meditatsiya</h3>
+                    <p>Stressni kamaytirish va ruhiy tinchlik uchun yo'naltirilgan mashqlar. 5 daqiqadan boshlang.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-5">
+                    <div class="feature-icon">📊</div>
+                    <h3>Sog'liq Dashboard</h3>
+                    <p>Barcha sog'liq ko'rsatkichlaringiz bir joyda. To'liq tahlil va progressiv hisobotlar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. CALCULATORS SECTION
+         ========================================== -->
+    <section class="section section-alt" id="calculators">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Interaktiv Kalkulyatorlar</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Sog'ligingizni baholang — BMI, Kaloriya va Suv
+                me'yoringizni hisoblang</p>
+            <div class="calculators-wrapper">
+                <!-- BMI Calculator -->
+                <div class="calc-card reveal">
+                    <div class="calc-header">
+                        <div class="calc-icon">⚖️</div>
+                        <div>
+                            <h3>BMI Kalkulyator</h3>
+                            <p>Tana massa indeksini hisoblang</p>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bmi-height">Bo'y (cm)</label>
+                            <input type="number" id="bmi-height" class="form-input" placeholder="170" min="100"
+                                max="250">
+                        </div>
+                        <div class="form-group">
+                            <label for="bmi-weight">Vazn (kg)</label>
+                            <input type="number" id="bmi-weight" class="form-input" placeholder="70" min="30" max="300">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary calc-btn" onclick="calculateBMI()">Hisoblash</button>
+                    <div class="calc-result" id="bmi-result">
+                        <div class="result-value" id="bmi-value">0</div>
+                        <div class="result-category" id="bmi-category"></div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="bmi-bar"></div>
+                        </div>
+                        <div class="result-advice" id="bmi-advice"></div>
+                    </div>
+                </div>
+                <!-- Calorie Calculator -->
+                <div class="calc-card reveal reveal-delay-1">
+                    <div class="calc-header">
+                        <div class="calc-icon">🔥</div>
+                        <div>
+                            <h3>Kaloriya Kalkulyator</h3>
+                            <p>Kunlik kaloriya ehtiyojingiz</p>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cal-age">Yosh</label>
+                            <input type="number" id="cal-age" class="form-input" placeholder="25" min="10" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="cal-gender">Jinsi</label>
+                            <select id="cal-gender" class="form-input">
+                                <option value="male">Erkak</option>
+                                <option value="female">Ayol</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cal-height">Bo'y (cm)</label>
+                            <input type="number" id="cal-height" class="form-input" placeholder="170" min="100"
+                                max="250">
+                        </div>
+                        <div class="form-group">
+                            <label for="cal-weight">Vazn (kg)</label>
+                            <input type="number" id="cal-weight" class="form-input" placeholder="70" min="30" max="300">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cal-activity">Faollik darajasi</label>
+                        <select id="cal-activity" class="form-input">
+                            <option value="1.2">O'tiruvchi (kam harakat)</option>
+                            <option value="1.375">Yengil faol (haftada 1-3 kun)</option>
+                            <option value="1.55" selected>O'rtacha faol (haftada 3-5 kun)</option>
+                            <option value="1.725">Juda faol (haftada 6-7 kun)</option>
+                            <option value="1.9">Atlet (har kuni intensiv)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cal-goal">Maqsad</label>
+                        <select id="cal-goal" class="form-input">
+                            <option value="lose">Vazn yo'qotish</option>
+                            <option value="maintain" selected>Saqlash</option>
+                            <option value="gain">Vazn olish</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary calc-btn" onclick="calculateCalories()">Hisoblash</button>
+                    <div class="calc-result" id="cal-result">
+                        <div class="result-value" id="cal-value">0</div>
+                        <div class="result-category" id="cal-category">kkal/kun</div>
+                        <div class="result-advice" id="cal-advice"></div>
+                    </div>
+                </div>
+                <!-- Water Calculator -->
+                <div class="calc-card full-width reveal">
+                    <div class="calc-header">
+                        <div class="calc-icon">💧</div>
+                        <div>
+                            <h3>Suv Me'yori Kalkulyator</h3>
+                            <p>Kunlik suv ehtiyojingizni aniqlang</p>
+                        </div>
+                    </div>
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--space-md); align-items: end;">
+                        <div class="form-group">
+                            <label for="water-weight">Vazn (kg)</label>
+                            <input type="number" id="water-weight" class="form-input" placeholder="70" min="30"
+                                max="300">
+                        </div>
+                        <div class="form-group">
+                            <label for="water-activity">Faollik darajasi</label>
+                            <select id="water-activity" class="form-input">
+                                <option value="30">Kam harakat</option>
+                                <option value="35" selected>O'rtacha</option>
+                                <option value="40">Yuqori faol</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="calculateWater()"
+                            style="margin-bottom: 0; height: 48px;">Hisoblash</button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: var(--space-2xl); justify-content: center;">
+                        <div class="water-visual">
+                            <div class="water-fill" id="water-fill" style="height: 0%;"></div>
+                        </div>
+                        <div class="calc-result" id="water-result" style="text-align: left;">
+                            <div class="result-value" id="water-value">0 L</div>
+                            <div class="result-category" id="water-category">stakan</div>
+                            <div class="result-advice" id="water-advice"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. PROGRAM TIMELINE
+         ========================================== -->
+    <section class="section" id="program">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Sog'liq Dasturi</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">4 oddiy qadam bilan sog'lom hayotga qadam qo'ying</p>
+            <div class="timeline reveal reveal-delay-2">
+                <div class="timeline-step active">
+                    <div class="step-icon">📋</div>
+                    <span class="step-number">1-QADAM</span>
+                    <h3>Baholash</h3>
+                    <p>Joriy holatingizni tahlil qilamiz — BMI, kaloriya, faollik</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-icon">📝</div>
+                    <span class="step-number">2-QADAM</span>
+                    <h3>Reja</h3>
+                    <p>Shaxsiy ovqatlanish va mashqlar rejasini tuzamiz</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-icon">🏃</div>
+                    <span class="step-number">3-QADAM</span>
+                    <h3>Harakat</h3>
+                    <p>Rejani amalga oshiramiz, natijalarni kuzatamiz</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-icon">🏆</div>
+                    <span class="step-number">4-QADAM</span>
+                    <h3>Natija</h3>
+                    <p>Maqsadga erishing va yangi hayot tarzini davom ettiring</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. PRICING SECTION
+         ========================================== -->
+    <section class="section section-alt" id="pricing">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Narxlar</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Sizga mos reja tanlang — Bepul boshlang, kerak bo'lsa
+                yangilang</p>
+            <div class="pricing-toggle reveal reveal-delay-2">
+                <span class="active" id="monthly-label">Oylik</span>
+                <div class="toggle-switch" id="pricingToggle"></div>
+                <span id="yearly-label">Yillik</span>
+                <span class="pricing-save">25% chegirma!</span>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <div class="pricing-plan">Bepul</div>
+                    <div class="pricing-price">$0 <span>/ oy</span></div>
+                    <ul class="pricing-features">
+                        <li>Harakat Tracker</li>
+                        <li>Suv Hisobi</li>
+                        <li>Asosiy Statistikalar</li>
+                        <li class="disabled">Shaxsiy Reja</li>
+                        <li class="disabled">Mutaxassis Maslahati</li>
+                        <li class="disabled">Oila Profillari</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Boshlash</a>
+                </div>
+                <div class="pricing-card popular reveal reveal-delay-1">
+                    <div class="popular-badge">⭐ Mashhur</div>
+                    <div class="pricing-plan">Premium</div>
+                    <div class="pricing-price" id="premium-price">$9 <span>/ oy</span></div>
+                    <ul class="pricing-features">
+                        <li>Barcha Bepul Funksiyalar</li>
+                        <li>Shaxsiy Ovqat Rejasi</li>
+                        <li>Meditatsiya Dasturi</li>
+                        <li>Uyqu Tahlili</li>
+                        <li>Mutaxassis Maslahati</li>
+                        <li class="disabled">Oila Profillari</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Premium Olish</a>
+                </div>
+                <div class="pricing-card reveal reveal-delay-2">
+                    <div class="pricing-plan">Oila</div>
+                    <div class="pricing-price" id="family-price">$19 <span>/ oy</span></div>
+                    <ul class="pricing-features">
+                        <li>Barcha Premium Funksiyalar</li>
+                        <li>5 tagacha oila a'zosi</li>
+                        <li>Bolalar Rejimi</li>
+                        <li>Oila Musobaqalari</li>
+                        <li>Ustuvor Yordam</li>
+                        <li>API Kirish</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Oila Olish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. EXPERTS SECTION
+         ========================================== -->
+    <section class="section" id="experts">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Mutaxassislar</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Tajribali mutaxassislarimiz sizga sog'lom hayotda yordam
+                beradi</p>
+            <div class="experts-grid">
+                <div class="expert-card reveal">
+                    <div class="expert-inner">
+                        <div class="expert-front">
+                            <div class="expert-avatar" style="background: linear-gradient(135deg, #FF6B6B, #FF8E53);">ND
+                            </div>
+                            <div class="expert-specialty">Dietolog</div>
+                            <h3>Nodira Davlatova</h3>
+                            <div class="expert-experience">12 yillik tajriba</div>
+                            <div class="expert-rating">★★★★★</div>
+                            <button class="btn btn-secondary"
+                                style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">Maslahat olish</button>
+                        </div>
+                        <div class="expert-back">
+                            <h4>Nodira Davlatova</h4>
+                            <p>Oziqlanish bo'yicha 12 yillik tajribaga ega sertifikatlangan dietolog. 2000+ mijozga vazn
+                                yo'qotishda yordam bergan.</p>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">📞
+                                Bog'lanish</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="expert-card reveal reveal-delay-1">
+                    <div class="expert-inner">
+                        <div class="expert-front">
+                            <div class="expert-avatar" style="background: linear-gradient(135deg, #00C853, #00BFA5);">AK
+                            </div>
+                            <div class="expert-specialty">Fitness Trainer</div>
+                            <h3>Aziz Karimov</h3>
+                            <div class="expert-experience">8 yillik tajriba</div>
+                            <div class="expert-rating">★★★★★</div>
+                            <button class="btn btn-secondary"
+                                style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">Maslahat olish</button>
+                        </div>
+                        <div class="expert-back">
+                            <h4>Aziz Karimov</h4>
+                            <p>Professional fitness murabbiy. CrossFit va yoga bo'yicha sertifikatlangan. Sport zali va
+                                uy mashqlari dasturlari.</p>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">📞
+                                Bog'lanish</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="expert-card reveal reveal-delay-2">
+                    <div class="expert-inner">
+                        <div class="expert-front">
+                            <div class="expert-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">MR
+                            </div>
+                            <div class="expert-specialty">Psixolog</div>
+                            <h3>Malika Rahimova</h3>
+                            <div class="expert-experience">10 yillik tajriba</div>
+                            <div class="expert-rating">★★★★☆</div>
+                            <button class="btn btn-secondary"
+                                style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">Maslahat olish</button>
+                        </div>
+                        <div class="expert-back">
+                            <h4>Malika Rahimova</h4>
+                            <p>Klinik psixolog, stress boshqaruvi va motivatsiya bo'yicha mutaxassis. Ongli hayot va
+                                meditatsiya mashqlari.</p>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">📞
+                                Bog'lanish</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="expert-card reveal reveal-delay-3">
+                    <div class="expert-inner">
+                        <div class="expert-front">
+                            <div class="expert-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">ST
+                            </div>
+                            <div class="expert-specialty">Shifokor</div>
+                            <h3>Sardor Toshmatov</h3>
+                            <div class="expert-experience">15 yillik tajriba</div>
+                            <div class="expert-rating">★★★★★</div>
+                            <button class="btn btn-secondary"
+                                style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">Maslahat olish</button>
+                        </div>
+                        <div class="expert-back">
+                            <h4>Sardor Toshmatov</h4>
+                            <p>Umumiy amaliyot shifokori. Oldini olish tibbiyoti va sog'lomlashtirish bo'yicha 15 yillik
+                                tajriba.</p>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: var(--fs-sm);">📞
+                                Bog'lanish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         9. SUCCESS STORIES CAROUSEL
+         ========================================== -->
+    <section class="section section-alt" id="success">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Mijozlar Muvaffaqiyati</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Haqiqiy odamlar, haqiqiy natijalar — ular VitaUz bilan
+                muvaffaqiyatga erishdi</p>
+            <div class="carousel-wrapper reveal reveal-delay-2">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <div class="story-card">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #FF6B6B, #FF8E53);">FK
+                            </div>
+                            <div class="story-name">Fotima Karimova</div>
+                            <div class="story-result">-15 kg 3 oyda</div>
+                            <div class="story-progress-label">Maqsad: 85%</div>
+                            <div class="story-progress">
+                                <div class="story-progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="story-card">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #00C853, #00BFA5);">JA
+                            </div>
+                            <div class="story-name">Jasur Aliyev</div>
+                            <div class="story-result">10,000 qadam har kuni</div>
+                            <div class="story-progress-label">Maqsad: 100%</div>
+                            <div class="story-progress">
+                                <div class="story-progress-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="story-card">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">NS
+                            </div>
+                            <div class="story-name">Nilufar Saidova</div>
+                            <div class="story-result">Stress 70% kamaydi</div>
+                            <div class="story-progress-label">Maqsad: 90%</div>
+                            <div class="story-progress">
+                                <div class="story-progress-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="story-card">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">BM
+                            </div>
+                            <div class="story-name">Bobur Mirzayev</div>
+                            <div class="story-result">-8 kg 2 oyda</div>
+                            <div class="story-progress-label">Maqsad: 75%</div>
+                            <div class="story-progress">
+                                <div class="story-progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="story-card">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">XR
+                            </div>
+                            <div class="story-name">Xadicha Rasulova</div>
+                            <div class="story-result">Uyqu sifati 40% yaxshilandi</div>
+                            <div class="story-progress-label">Maqsad: 80%</div>
+                            <div class="story-progress">
+                                <div class="story-progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="story-card">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">DT
+                            </div>
+                            <div class="story-name">Dmitriy Tsoy</div>
+                            <div class="story-result">Marafon tugatdi!</div>
+                            <div class="story-progress-label">Maqsad: 100%</div>
+                            <div class="story-progress">
+                                <div class="story-progress-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-arrows">
+                    <button class="carousel-arrow" id="carouselPrev">←</button>
+                    <button class="carousel-arrow" id="carouselNext">→</button>
+                </div>
+            </div>
+            <div class="carousel-dots" id="carouselDots">
+                <div class="carousel-dot active" data-index="0"></div>
+                <div class="carousel-dot" data-index="1"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         10. BLOG SECTION
+         ========================================== -->
+    <section class="section" id="blog">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Blog & Maqolalar</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Sog'lom hayot haqida foydali ma'lumotlar va maslahatlar
+            </p>
+            <div class="blog-grid">
+                <div class="blog-card reveal">
+                    <div class="blog-thumbnail">
+                        <div class="blog-thumbnail-bg"
+                            style="background: linear-gradient(135deg, rgba(0,200,83,0.7), rgba(0,191,165,0.7)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80') center/cover;">
+                        </div>
+                        <span class="blog-category">🥗 Ovqat</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta"><span>5 Apr 2026</span><span>•</span><span>5 daqiqa</span></div>
+                        <h3>Sog'lom Nonushta: 10 Tez va Foydali Retsept</h3>
+                        <p>Har kuni energiyaga to'la bo'lish uchun eng yaxshi nonushta tanlovlari. Oson tayyorlanadi...
+                        </p>
+                        <a href="#" class="blog-link">Ko'proq o'qish →</a>
+                    </div>
+                </div>
+                <div class="blog-card reveal reveal-delay-1">
+                    <div class="blog-thumbnail">
+                        <div class="blog-thumbnail-bg"
+                            style="background: linear-gradient(135deg, rgba(255,107,107,0.7), rgba(255,142,83,0.7)), url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80') center/cover;">
+                        </div>
+                        <span class="blog-category">🏃 Harakat</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta"><span>3 Apr 2026</span><span>•</span><span>7 daqiqa</span></div>
+                        <h3>Kunlik 10,000 Qadam: Nima Uchun Muhim?</h3>
+                        <p>WHO tavsiyalariga ko'ra, kunlik 10,000 qadam yurish yurak kasalliklari xavfini 50%
+                            kamaytiradi...</p>
+                        <a href="#" class="blog-link">Ko'proq o'qish →</a>
+                    </div>
+                </div>
+                <div class="blog-card reveal reveal-delay-2">
+                    <div class="blog-thumbnail">
+                        <div class="blog-thumbnail-bg"
+                            style="background: linear-gradient(135deg, rgba(102,126,234,0.7), rgba(118,75,162,0.7)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80') center/cover;">
+                        </div>
+                        <span class="blog-category">🧘 Ruhiyat</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta"><span>1 Apr 2026</span><span>•</span><span>4 daqiqa</span></div>
+                        <h3>5 Daqiqalik Meditatsiya: Kundalik Stressni Kamaytiring</h3>
+                        <p>Hatto qisqa meditatsiya seanslari kortizol darajasini sezilarli darajada pasaytirishi
+                            mumkin...</p>
+                        <a href="#" class="blog-link">Ko'proq o'qish →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FAQ SECTION
+         ========================================== -->
+    <section class="section section-alt" id="faq">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="gradient-text">Ko'p So'raladigan Savollar</span></h2>
+            <p class="section-subtitle reveal reveal-delay-1">Eng ko'p beriladigan savollarga javoblar</p>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question">VitaUz nima?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">VitaUz — O'zbekistonda sog'lom turmush tarzini targ'ib qiluvchi
+                            raqamli platforma. Harakat tracker, ovqatlanish rejasi, suv nazorati, uyqu tahlili va
+                            meditatsiya dasturlarini bitta joyda taqdim etadi.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-1">
+                    <button class="faq-question">Bepul rejada nimalar bor?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Bepul rejada harakat tracker, suv hisobi, asosiy statistikalar va
+                            kalkulyatorlardan foydalanish mumkin. Premium rejada shaxsiy reja, mutaxassis maslahati va
+                            boshqa kengaytirilgan funksiyalar ochiladi.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-2">
+                    <button class="faq-question">Premium rejaga qanday o'tish mumkin?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Narxlar bo'limidan kerakli rejani tanlab, onlayn to'lov orqali
+                            o'tishingiz mumkin. Payme, Click va bank kartalari orqali to'lash imkoniyati mavjud.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-3">
+                    <button class="faq-question">Ma'lumotlarim xavfsizmi?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Ha, barcha shaxsiy ma'lumotlaringiz shifrlangan holda saqlanadi.
+                            Biz GDPR va mahalliy qonunchilikka rioya qilamiz. Sizning sog'liq ma'lumotlaringiz hech
+                            kimga berilmaydi.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-4">
+                    <button class="faq-question">Mutaxassis bilan qanday maslahatlashaman?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Premium yoki Oila rejasida platforma ichidagi chat va video
+                            qo'ng'iroq orqali mutaxassislar bilan bog'lanishingiz mumkin. Ovqatlanish, fitness va ruhiy
+                            salomatlik bo'yicha maslahat olishingiz mumkin.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal reveal-delay-5">
+                    <button class="faq-question">Oila rejasi nima?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Oila rejasi 5 tagacha profil yaratish imkonini beradi. Butun oila
+                            uchun sog'liq dasturlari, bolalar rejimi va oilaviy musobaqalar tashkil etish mumkin.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         11. CTA BANNER / COMMUNITY
+         ========================================== -->
+    <section class="cta-banner" id="community">
+        <div class="container" style="position: relative;">
+            <h2 class="reveal">100,000 ga yaqin sog'lom insonlar jamoasiga qo'shiling</h2>
+            <p class="reveal reveal-delay-1">Hoziroq ro'yxatdan o'ting va sog'lom hayot sarguzashtlarini boshlang</p>
+            <form class="cta-form reveal reveal-delay-2" id="ctaForm" onsubmit="return handleCtaSubmit(event)">
+                <input type="email" class="form-input" id="ctaEmail" placeholder="email@pochta.uz" required>
+                <button type="submit" class="btn btn-primary">Qo'shilish</button>
+            </form>
+            <div class="cta-success" id="ctaSuccess">✅ Tabriklaymiz! Jamoamizga xush kelibsiz!</div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         12. FOOTER
+         ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <svg viewBox="0 0 32 32" fill="none" width="32" height="32">
+                            <path d="M16 2C16 2 6 10 6 18C6 23.5 10.5 28 16 28C21.5 28 26 23.5 26 18C26 10 16 2 16 2Z"
+                                fill="url(#leaf-grad2)" />
+                            <defs>
+                                <linearGradient id="leaf-grad2" x1="6" y1="2" x2="26" y2="28">
+                                    <stop stop-color="#00C853" />
+                                    <stop offset="1" stop-color="#00BFA5" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="gradient-text">VitaUz</span>
+                    </a>
+                    <p>O'zbekistonning #1 sog'lom turmush platformasi. Har kuni yaxshiroq hayot sari qadam tashlang.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Platforma</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">Xususiyatlar</a></li>
+                        <li><a href="#pricing">Narxlar</a></li>
+                        <li><a href="#calculators">Kalkulyatorlar</a></li>
+                        <li><a href="#program">Dastur</a></li>
+                        <li><a href="#experts">Mutaxassislar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Resurslar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Maxfiylik Siyosati</a></li>
+                        <li><a href="#">Foydalanish Shartlari</a></li>
+                        <li><a href="#">Yordam</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Yangiliklar</h4>
+                    <p style="font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: var(--space-md);">Eng
+                        so'nggi maslahatlar va yangiliklarni oling</p>
+                    <form class="newsletter-form" onsubmit="return handleNewsletter(event)">
+                        <input type="email" class="form-input" placeholder="email@pochta.uz" required>
+                        <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1rem;">OK</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 VitaUz. Barcha huquqlar himoyalangan.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <!-- Mobile Bottom CTA -->
+    <div class="mobile-cta">
+        <a href="#pricing" class="btn btn-primary">Bepul Boshlash →</a>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // ============================================
+            // CANVAS PARTICLE BACKGROUND
+            // ============================================
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const emojis = ['🫀', '💧', '🌿', '⚡'];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 16 + 12;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.speedY = (Math.random() - 0.5) * 0.3 - 0.1;
+                    this.opacity = Math.random() * 0.4 + 0.1;
+                    this.emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.y < -30 || this.x < -30 || this.x > canvas.width + 30) this.reset();
+                    if (this.y > canvas.height + 30) { this.y = -30; this.x = Math.random() * canvas.width; }
+                }
+                draw() {
+                    ctx.globalAlpha = this.opacity;
+                    ctx.font = this.size + 'px serif';
+                    ctx.fillText(this.emoji, this.x, this.y);
+                }
+            }
+
+            for (let i = 0; i < 25; i++) particles.push(new Particle());
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            // ============================================
+            // NAVBAR — Glassmorphism on Scroll
+            // ============================================
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sections = document.querySelectorAll('section[id]');
+
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+
+                // Active section highlight
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+                });
+            });
+
+            // ============================================
+            // MOBILE MENU
+            // ============================================
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            // ============================================
+            // TYPEWRITER
+            // ============================================
+            const typewriterEl = document.getElementById('typewriter');
+            const taglines = [
+                "Har kuni 10,000 qadam 🏃",
+                "Sog'lom ovqatlan, uzoq yasha 🥗",
+                "Harakat — eng yaxshi dori 💪"
+            ];
+            let tlIdx = 0, charIdx = 0, isDeleting = false;
+
+            function typewrite() {
+                const current = taglines[tlIdx];
+                if (!isDeleting) {
+                    charIdx++;
+                    if (charIdx === current.length + 1) { setTimeout(() => { isDeleting = true; typewrite(); }, 2000); return; }
+                } else {
+                    charIdx--;
+                    if (charIdx === 0) { isDeleting = false; tlIdx = (tlIdx + 1) % taglines.length; }
+                }
+                typewriterEl.textContent = current.substring(0, charIdx);
+                setTimeout(typewrite, isDeleting ? 30 : 60);
+            }
+            typewrite();
+
+            // ============================================
+            // INTERSECTION OBSERVER — Reveal Animations
+            // ============================================
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Counter animation for stats
+                        if (entry.target.querySelector('.stat-number')) {
+                            animateCounter(entry.target.querySelector('.stat-number'));
+                        }
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // ============================================
+            // COUNTER ANIMATION
+            // ============================================
+            function animateCounter(el) {
+                if (el.dataset.animated) return;
+                el.dataset.animated = 'true';
+                const target = parseInt(el.dataset.target);
+                const suffix = el.dataset.suffix || '';
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(eased * target);
+                    el.textContent = current.toLocaleString() + suffix;
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+            }
+
+            // ============================================
+            // THEME TOGGLE
+            // ============================================
+            const themeToggle = document.getElementById('themeToggle');
+            const savedTheme = localStorage.getItem('vita-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            themeToggle.textContent = savedTheme === 'light' ? '🌙' : '☀️';
+
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                themeToggle.textContent = next === 'light' ? '🌙' : '☀️';
+                localStorage.setItem('vita-theme', next);
+            });
+
+            // ============================================
+            // RIPPLE EFFECT ON BUTTONS
+            // ============================================
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // ============================================
+            // BMI CALCULATOR
+            // ============================================
+            window.calculateBMI = function () {
+                const height = parseFloat(document.getElementById('bmi-height').value);
+                const weight = parseFloat(document.getElementById('bmi-weight').value);
+                if (!height || !weight || height < 100 || weight < 30) return;
+
+                const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+                let category, color, advice, barWidth;
+
+                if (bmi < 18.5) {
+                    category = "Ozg'in"; color = "#4FC3F7";
+                    advice = "Vazn oshirish uchun kaloriya miqdorini oshiring va kuch mashqlarini bajaring.";
+                    barWidth = 25;
+                } else if (bmi < 25) {
+                    category = "Normal ✅"; color = "#00C853";
+                    advice = "Ajoyib! Sog'lom vazndasiz. Davom eting — to'g'ri ovqatlaning va harakat qiling!";
+                    barWidth = 50;
+                } else if (bmi < 30) {
+                    category = "Ortiqcha vazn"; color = "#FF8E53";
+                    advice = "Biroz vazn yo'qotish foydali bo'ladi. Ovqatlanish rejasini ko'rib chiqing.";
+                    barWidth = 75;
+                } else {
+                    category = "Semizlik"; color = "#FF6B6B";
+                    advice = "Mutaxassis maslahati tavsiya etiladi. Sog'lom ovqatlanish va harakatni boshlang.";
+                    barWidth = 95;
+                }
+
+                const result = document.getElementById('bmi-result');
+                result.classList.add('show');
+                document.getElementById('bmi-value').textContent = bmi;
+                document.getElementById('bmi-value').style.background = `linear-gradient(135deg, ${color}, ${color})`;
+                document.getElementById('bmi-value').style.webkitBackgroundClip = 'text';
+                document.getElementById('bmi-value').style.webkitTextFillColor = 'transparent';
+                document.getElementById('bmi-category').textContent = category;
+                document.getElementById('bmi-category').style.color = color;
+                document.getElementById('bmi-advice').textContent = advice;
+                setTimeout(() => {
+                    const bar = document.getElementById('bmi-bar');
+                    bar.style.width = barWidth + '%';
+                    bar.style.background = color;
+                }, 100);
+            };
+
+            // ============================================
+            // CALORIE CALCULATOR (Mifflin-St Jeor)
+            // ============================================
+            window.calculateCalories = function () {
+                const age = parseInt(document.getElementById('cal-age').value);
+                const gender = document.getElementById('cal-gender').value;
+                const height = parseFloat(document.getElementById('cal-height').value);
+                const weight = parseFloat(document.getElementById('cal-weight').value);
+                const activity = parseFloat(document.getElementById('cal-activity').value);
+                const goal = document.getElementById('cal-goal').value;
+
+                if (!age || !height || !weight) return;
+
+                let bmr;
+                if (gender === 'male') {
+                    bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+                } else {
+                    bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+                }
+
+                let tdee = Math.round(bmr * activity);
+                let goalCal = tdee;
+                let goalText = "";
+
+                if (goal === 'lose') {
+                    goalCal = tdee - 500;
+                    goalText = "Vazn yo'qotish uchun (kuniga -500 kkal)";
+                } else if (goal === 'gain') {
+                    goalCal = tdee + 500;
+                    goalText = "Vazn olish uchun (kuniga +500 kkal)";
+                } else {
+                    goalText = "Vaznni saqlash uchun";
+                }
+
+                const result = document.getElementById('cal-result');
+                result.classList.add('show');
+                document.getElementById('cal-value').textContent = goalCal.toLocaleString();
+                document.getElementById('cal-category').textContent = goalText;
+                document.getElementById('cal-advice').textContent = `BMR: ${Math.round(bmr)} kkal | TDEE: ${tdee.toLocaleString()} kkal | Maqsad: ${goalCal} kkal`;
+            };
+
+            // ============================================
+            // WATER CALCULATOR
+            // ============================================
+            window.calculateWater = function () {
+                const weight = parseFloat(document.getElementById('water-weight').value);
+                const activityMultiplier = parseFloat(document.getElementById('water-activity').value);
+                if (!weight) return;
+
+                const liters = (weight * activityMultiplier / 1000).toFixed(1);
+                const glasses = Math.round(liters / 0.25);
+
+                const result = document.getElementById('water-result');
+                result.classList.add('show');
+                document.getElementById('water-value').textContent = liters + ' L';
+                document.getElementById('water-category').textContent = glasses + ' stakan (250ml)';
+                document.getElementById('water-advice').textContent = `Kuniga ${liters} litr suv ichish tavsiya etiladi. Har 2-3 soatda 1 stakondan iching.`;
+
+                // Animate water fill
+                const fillPct = Math.min((glasses / 12) * 100, 100);
+                setTimeout(() => {
+                    document.getElementById('water-fill').style.height = fillPct + '%';
+                }, 100);
+            };
+
+            // ============================================
+            // PRICING TOGGLE
+            // ============================================
+            const pricingToggle = document.getElementById('pricingToggle');
+            const premiumPrice = document.getElementById('premium-price');
+            const familyPrice = document.getElementById('family-price');
+            const monthlyLabel = document.getElementById('monthly-label');
+            const yearlyLabel = document.getElementById('yearly-label');
+            let isYearly = false;
+
+            pricingToggle.addEventListener('click', () => {
+                isYearly = !isYearly;
+                pricingToggle.classList.toggle('active', isYearly);
+                monthlyLabel.classList.toggle('active', !isYearly);
+                yearlyLabel.classList.toggle('active', isYearly);
+
+                if (isYearly) {
+                    premiumPrice.innerHTML = '$12 <span>/ oy</span><br><span style="font-size:var(--fs-xs);color:var(--text-muted);">$144 yiliga (12 oy)</span>';
+                    familyPrice.innerHTML = '$24 <span>/ oy</span><br><span style="font-size:var(--fs-xs);color:var(--text-muted);">$288 yiliga (12 oy)</span>';
+                } else {
+                    premiumPrice.innerHTML = '$9 <span>/ oy</span>';
+                    familyPrice.innerHTML = '$19 <span>/ oy</span>';
+                }
+            });
+
+            // ============================================
+            // CAROUSEL
+            // ============================================
+            const carouselTrack = document.getElementById('carouselTrack');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const prevBtn = document.getElementById('carouselPrev');
+            const nextBtn = document.getElementById('carouselNext');
+            let currentSlide = 0;
+            const totalSlides = 2;
+            let carouselInterval;
+
+            function goToSlide(idx) {
+                currentSlide = idx;
+                carouselTrack.style.transform = `translateX(-${idx * 100}%)`;
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+            }
+
+            function nextSlide() { goToSlide((currentSlide + 1) % totalSlides); }
+            function prevSlide() { goToSlide((currentSlide - 1 + totalSlides) % totalSlides); }
+
+            prevBtn.addEventListener('click', () => { prevSlide(); resetAutoplay(); });
+            nextBtn.addEventListener('click', () => { nextSlide(); resetAutoplay(); });
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => { goToSlide(parseInt(dot.dataset.index)); resetAutoplay(); });
+            });
+
+            function startAutoplay() { carouselInterval = setInterval(nextSlide, 4000); }
+            function resetAutoplay() { clearInterval(carouselInterval); startAutoplay(); }
+            startAutoplay();
+
+            // Touch/Swipe support
+            let touchStartX = 0;
+            const carouselWrapper = document.querySelector('.carousel-wrapper');
+            carouselWrapper.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+            carouselWrapper.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); resetAutoplay(); }
+            }, { passive: true });
+
+            // ============================================
+            // TIMELINE ANIMATION
+            // ============================================
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const steps = document.querySelectorAll('.timeline-step');
+                        steps.forEach((step, i) => {
+                            setTimeout(() => step.classList.add('active'), i * 400);
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const timeline = document.querySelector('.timeline');
+            if (timeline) timelineObserver.observe(timeline);
+
+            // ============================================
+            // FAQ ACCORDION
+            // ============================================
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.parentElement;
+                    const isActive = item.classList.contains('active');
+                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+
+            // ============================================
+            // CTA FORM — Community Email
+            // ============================================
+            window.handleCtaSubmit = function (e) {
+                e.preventDefault();
+                const email = document.getElementById('ctaEmail').value;
+                if (!email || !isValidEmail(email)) return false;
+
+                document.getElementById('ctaForm').style.display = 'none';
+                document.getElementById('ctaSuccess').classList.add('show');
+
+                // Spawn emoji particles
+                const banner = document.getElementById('community');
+                const emojis = ['🎉', '🌿', '💚', '⚡', '🏆', '💪', '🥗', '💧'];
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        const particle = document.createElement('span');
+                        particle.className = 'emoji-particle';
+                        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        particle.style.left = Math.random() * 100 + '%';
+                        particle.style.top = (50 + Math.random() * 40) + '%';
+                        banner.querySelector('.container').appendChild(particle);
+                        setTimeout(() => particle.remove(), 2000);
+                    }, i * 100);
+                }
+                return false;
+            };
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            // ============================================
+            // NEWSLETTER FORM
+            // ============================================
+            window.handleNewsletter = function (e) {
+                e.preventDefault();
+                const form = e.target;
+                const input = form.querySelector('input');
+                if (isValidEmail(input.value)) {
+                    input.value = '';
+                    input.placeholder = '✅ Obuna bo\'ldingiz!';
+                    setTimeout(() => { input.placeholder = 'email@pochta.uz'; }, 3000);
+                }
+                return false;
+            };
+
+            // ============================================
+            // BACK TO TOP
+            // ============================================
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('visible', window.scrollY > 500);
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('pulse');
+                } else {
+                    backToTop.classList.remove('pulse');
+                }
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================
+            // SMOOTH SCROLL FOR ALL ANCHOR LINKS
+            // ============================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // ============================================
+            // HERO COUNTER ANIMATION
+            // ============================================
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        document.querySelectorAll('.hero-stat-number').forEach(el => {
+                            if (el.dataset.animated) return;
+                            el.dataset.animated = 'true';
+                            const target = parseInt(el.dataset.count);
+                            const duration = 2000;
+                            const startTime = performance.now();
+                            function update(now) {
+                                const elapsed = now - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                el.textContent = Math.floor(eased * target).toLocaleString() + (target >= 1000 ? '+' : target < 100 && target > 10 ? '%' : '+');
+                                if (progress < 1) requestAnimationFrame(update);
+                            }
+                            requestAnimationFrame(update);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const heroSection = document.getElementById('hero');
+            if (heroSection) heroObserver.observe(heroSection);
+
+            // ============================================
+            // INIT — Scroll trigger once on load
+            // ============================================
+            window.addEventListener('load', () => {
+                window.dispatchEvent(new Event('scroll'));
+            });
+
+        })();
+    </script>
+</body>
+
+</html>
